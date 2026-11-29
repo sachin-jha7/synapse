@@ -68,17 +68,6 @@ export const chatController = async (req: Request, res: Response): Promise<void>
 
             if (rawMessages.length === 1) {
                 // Generate title
-                const response = await client.responses.create({
-                    model: "openai/gpt-oss-20b",
-                    instructions: `${systemPrompt}
-                    Generate a short, meaningful title for this conversation based on the user's first message.
-                    Keep the title around 3-8 words (Return only the title).`,
-                    tool_choice: "auto",
-                    parallel_tool_calls: false,
-                    input: prompt,
-                });
-                // console.log(JSON.parse(response.output_text).title);
-               const title = response.output_text;
                 const result = await client.responses.create({
                     model: "openai/gpt-oss-20b",
                     instructions: systemPrompt,
@@ -86,6 +75,17 @@ export const chatController = async (req: Request, res: Response): Promise<void>
                     parallel_tool_calls: false,
                     input: prompt,
                 })
+                const response = await client.responses.create({
+                    model: "openai/gpt-oss-20b",
+                    instructions: `${systemPrompt}
+                    Generate a short, meaningful title for this conversation based on the user's first message.
+                    Keep the title around 3-8 words. Return only the title.`,
+                    tool_choice: "auto",
+                    parallel_tool_calls: false,
+                    input: prompt,
+                });
+                // console.log(JSON.parse(response.output_text).title);
+               const title = response.output_text;
                 // console.log(JSON.parse(response.output_text).title);
                 res.status(200).json({ content: result.output_text, title: title });
             } else {
@@ -151,17 +151,6 @@ export const chatController = async (req: Request, res: Response): Promise<void>
                 // console.log(req.body.chatId)
                 // user either clicked on New chat button or clicked on pre-existing chat
                 if (req.body.chatId === "New Chat") {
-                    const response = await client.responses.create({
-                        model: "openai/gpt-oss-20b",
-                        instructions: `${systemPrompt}
-                    Generate a short, meaningful title for this conversation based on the user's first message.
-                    Keep the title around 3-8 words (Return only the title).`,
-                        tool_choice: "auto",
-                        parallel_tool_calls: false,
-                        input: prompt,
-                    });
-                    // console.log(response);
-                    const title = response.output_text;
                     const result = await client.responses.create({
                     model: "openai/gpt-oss-20b",
                     instructions: systemPrompt,
@@ -169,6 +158,18 @@ export const chatController = async (req: Request, res: Response): Promise<void>
                     parallel_tool_calls: false,
                     input: prompt,
                     });
+                    const response = await client.responses.create({
+                        model: "openai/gpt-oss-20b",
+                        instructions: `${systemPrompt}
+                    Generate a short, meaningful title for this conversation based on the user's first message.
+                    Keep the title around 3-8 words. Return only the title.`,
+                        tool_choice: "auto",
+                        parallel_tool_calls: false,
+                        input: prompt,
+                    });
+                    // console.log(response);
+                    const title = response.output_text;
+                    
                     const newThread = await Thread.create({
                         title,
                         owner: userId
@@ -314,16 +315,6 @@ export const chatController = async (req: Request, res: Response): Promise<void>
             } else {
                 // New User or user who has chats didn't clicked on any chat or new chat button
                 // Generate Title
-                const response = await client.responses.create({
-                    model: "openai/gpt-oss-20b",
-                    instructions: `${systemPrompt}
-                    Generate a short, meaningful title for this conversation based on the user's first message.
-                    Keep the title around 3-8 words (Return only the title).`,
-                    tool_choice: "auto",
-                    parallel_tool_calls: false,
-                    input: prompt,
-                });
-                const title = response.output_text;
                 const result = await client.responses.create({
                     model: "openai/gpt-oss-20b",
                     instructions: systemPrompt,
@@ -331,6 +322,17 @@ export const chatController = async (req: Request, res: Response): Promise<void>
                     parallel_tool_calls: false,
                     input: prompt,
                 });
+                const response = await client.responses.create({
+                    model: "openai/gpt-oss-20b",
+                    instructions: `${systemPrompt}
+                    Generate a short, meaningful title for this conversation based on the user's first message.
+                    Keep the title around 3-8 words. Return only the title.`,
+                    tool_choice: "auto",
+                    parallel_tool_calls: false,
+                    input: prompt,
+                });
+                const title = response.output_text;
+                
                 const newThread = await Thread.create({
                     title,
                     owner: userId
