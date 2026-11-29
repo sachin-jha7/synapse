@@ -48,7 +48,7 @@ export default function InputBox() {
         try {
             // GUEST USER
             if (!userInfo) {
-                console.log("****Guest User****");
+                // console.log("****Guest User****");
 
                 const storedConversation =
                     sessionStorage.getItem("conversation");
@@ -240,8 +240,8 @@ export default function InputBox() {
                     };
 
                     setChatHistory(prevHistory => [
-                        ...prevHistory,
-                        newThread
+                        newThread,
+                        ...prevHistory
                     ]);
                 }
 
@@ -289,9 +289,9 @@ export default function InputBox() {
                 };
 
                 setChatHistory(prevHistory => [
-                    ...prevHistory,
-                    newThread
-                ]);
+                    newThread,
+                    ...prevHistory
+                 ]);
             }
 
             const outputMessage: Message = {
@@ -331,6 +331,7 @@ export default function InputBox() {
                 name="prompt"
                 placeholder="Ask Synapse"
                 autoComplete="off"
+                autoCorrect="on"
             />
 
             <button className="send-prompt-btn" type="submit">
