@@ -590,7 +590,9 @@ body {
   overflow: visible !important;
 }
 
-
+.msg-box .left-msg * {
+  scrollbar-width: none;
+}
 
 
 .msg-box .left-msg pre div code {
