@@ -20,7 +20,10 @@ export const indexController = async (req: Request, res: Response) => {
         // req.user = decoded;
         // console.log(decoded);
         const user = await User.findById(decoded.id);
-        const threads = await Thread.find({owner: decoded.id});
+        // To show new chat at top
+        const threads = await Thread.find({ owner: decoded.id })
+            .sort({ _id: -1 })
+            .exec();
         const name: string = user?.name || "";
         const firstLetter: string = name.length > 0 ? name.charAt(0) : "?";
         let lastLetter: string = "";
