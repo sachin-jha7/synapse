@@ -167,11 +167,11 @@ export default function AuthForm({ setIsAuthFormOpen }: AuthFormProps) {
                     userId: data.userId,
                 });
 
-                if (formMode === "login") {
+                const storedConversation = sessionStorage.getItem("conversation");
+                // for retriving old data. if user don't have Any conversation in Guest mode
+                if(formMode === "login" && !storedConversation) {
                     getInfo();
                 }
-
-                const storedConversation = sessionStorage.getItem("conversation");
 
                 if (storedConversation) {
                     const chatMessages: Msgs[] = JSON.parse(storedConversation);
@@ -204,7 +204,7 @@ export default function AuthForm({ setIsAuthFormOpen }: AuthFormProps) {
 
                     if (result.message === "Chat history preserved") {
                         sessionStorage.clear();
-
+                        getInfo();    // To show guest mode conversation in recents
                         setNotification({
                             msg: `${welcomeMessage}\nChat history preserved`,
                             type: "success",
